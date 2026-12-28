@@ -7,7 +7,7 @@ let lastPreviewButton=null;
 document.addEventListener('click',event=>{
  const button=event.target.closest('button[data-file]');if(!button)return;
  const {file,title,kind}=button.dataset;
- if(!file||!file.startsWith('evidence/'))return;
+ if(!file||!/^[a-z0-9-]+\.(?:pdf|jpg|png)$/.test(file))return;
  lastPreviewButton=button;previewTitle.textContent=title;openLink.href=file;downloadLink.href=file;body.replaceChildren();
  if(kind==='Image'){const image=new Image();image.src=file;image.alt=title;body.append(image);}
  else{const frame=document.createElement('iframe');frame.src=file+'#toolbar=1&view=FitH';frame.title=title+' PDF preview';body.append(frame);const note=document.createElement('p');note.className='preview-note';note.textContent='If the PDF preview does not appear, open or download the original file.';body.append(note);}
